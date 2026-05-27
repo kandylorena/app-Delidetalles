@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: delidetalles
+      POSTGRES_USER: delidetalles
+      POSTGRES_PASSWORD: delidetalles
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    command: gunicorn config.wsgi:application --bind 0.0.0.0:8000 --reload
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgres://delidetalles:delidetalles@db:5432/delidetalles
+    env_file:
+      - .env
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

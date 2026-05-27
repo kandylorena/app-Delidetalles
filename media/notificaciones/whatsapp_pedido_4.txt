@@ -1,0 +1,19 @@
+ Para: +56959598859
+============================================================
+🛒 *Nuevo Pedido #4*
+👤 *Cliente:* Kandy
+📧 lorena@gmail.com
+📱 954920562
+
+📦 *Productos:*
+  • 1x Torta de Chocolate — $25000
+
+💰 *Total:* $25000
+
+📍 *Dirección:* emiliano
+📅 *Entrega:* 28/05/2026
+📝 *Notas:* Sin notas
+
+🔗 Panel admin: /workspaces/app-Delidetalles/admin/orders/order/4/change/
+============================================================
+Archivo adjunto: media/receipts/pedido_4.txt

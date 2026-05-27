@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Delidetalles — Pastelería artesanal. Tortas, canapés, cupcakes y postres para toda ocasión.">
+  <meta property="og:title" content="Delidetalles — {% block og_title %}Pastelería Artesanal{% endblock %}">
+  <meta property="og:description" content="Los mejores pasteles, canapés, cupcakes y postres para tus momentos especiales.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <title>Delidetalles — {% block title %}Pastelería{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pink: {
+              50: '#fdf2f8',
+              100: '#fce7f3',
+              200: '#fbcfe8',
+              300: '#f9a8d4',
+              400: '#f472b6',
+              500: '#ec4899',
+              600: '#db2777',
+              700: '#be185d',
+              800: '#9d174d',
+              900: '#831843',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-pink-50 text-gray-800 font-sans">
+  <nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="{% url 'storefront:home' %}" class="text-2xl font-bold text-pink-600">Delidetalles</a>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="{% url 'products:product_list' %}" class="hover:text-pink-600 transition">Productos</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'cart:cart_detail' %}" class="hover:text-pink-600 transition">Carrito</a>
+          <a href="{% url 'orders:order_list' %}" class="hover:text-pink-600 transition">Mis Pedidos</a>
+          <a href="{% url 'accounts:profile' %}" class="hover:text-pink-600 transition">Mi Perfil</a>
+          <form method="post" action="{% url 'accounts:logout' %}" class="inline">
+            {% csrf_token %}
+            <button type="submit" class="hover:text-pink-600 transition cursor-pointer">Cerrar Sesión</button>
+          </form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="hover:text-pink-600 transition">Iniciar Sesión</a>
+          <a href="{% url 'accounts:register' %}" class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition">Registrarse</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-white border-t mt-16 py-8 text-center text-gray-500 text-sm">
+    <p>&copy; {% now "Y" %} Delidetalles. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

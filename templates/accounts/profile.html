@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Mi Perfil{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-8">
+  <h2 class="text-3xl font-bold text-pink-600 mb-6">Mi Perfil</h2>
+  <div class="bg-white rounded-2xl shadow-lg p-6 space-y-3">
+    <p><strong>Nombre:</strong> {{ user.name }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Teléfono:</strong> {{ user.phone|default:"-" }}</p>
+    <p><strong>Miembro desde:</strong> {{ user.created_at|date:"d/m/Y" }}</p>
+  </div>
+  <div class="mt-6 space-y-3">
+    <a href="{% url 'orders:order_list' %}" class="block text-center bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600 transition">Mis Pedidos</a>
+    <form method="post" action="{% url 'accounts:logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="w-full text-center bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition cursor-pointer">Cerrar Sesión</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

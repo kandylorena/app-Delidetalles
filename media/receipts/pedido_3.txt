@@ -1,0 +1,31 @@
+==================================================
+          DELIDETALLES - COMPROBANTE DE PEDIDO
+==================================================
+
+Pedido N°: 3
+Fecha: 27/05/2026 01:48
+Cliente: Admin
+Email: admin@ejemplo.com
+Teléfono: No registrado
+
+--------------------------------------------------
+PRODUCTOS:
+--------------------------------------------------
+  1x Torta de Chocolate
+     $25000 c/u  ->  $25000
+  1x Torta Tres Leches
+     $28000 c/u  ->  $28000
+
+--------------------------------------------------
+TOTAL: $53000
+--------------------------------------------------
+
+DATOS DE ENTREGA:
+  Dirección: emiliano figueroa
+  Fecha de entrega: 26/05/2026
+
+Estado actual: Pendiente
+
+==================================================
+      ¡Gracias por tu compra en Delidetalles!
+==================================================

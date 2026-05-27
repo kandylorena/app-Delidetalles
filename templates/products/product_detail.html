@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <a href="{% url 'products:product_list' %}" class="text-pink-500 hover:underline mb-4 inline-block">&larr; Volver al catálogo</a>
+  <div class="bg-white rounded-2xl shadow-lg overflow-hidden md:flex">
+    <div class="md:w-1/2">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-80 object-cover">
+      {% else %}
+        <div class="w-full h-80 bg-pink-100 flex items-center justify-center text-pink-300">Sin imagen</div>
+      {% endif %}
+    </div>
+    <div class="p-6 md:w-1/2 flex flex-col justify-between">
+      <div>
+        <p class="text-sm text-pink-500 uppercase tracking-wide">{{ product.category.name }}</p>
+        <h2 class="text-3xl font-bold text-gray-800 mt-1">{{ product.name }}</h2>
+        <p class="text-gray-600 mt-4">{{ product.description|default:"Sin descripción" }}</p>
+        <p class="text-pink-600 font-bold text-3xl mt-4">${{ product.price }}</p>
+        <p class="mt-2">
+          {% if product.available %}
+            <span class="text-green-600 font-semibold">Disponible</span>
+          {% else %}
+            <span class="text-red-600 font-semibold">No disponible</span>
+          {% endif %}
+        </p>
+      </div>
+      {% if product.available %}
+        <form method="post" action="{% url 'cart:add' product.id %}" class="mt-6">
+          {% csrf_token %}
+          <button type="submit" class="w-full bg-pink-500 text-white py-3 rounded-lg text-lg font-semibold hover:bg-pink-600 transition">Agregar al Carrito</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
