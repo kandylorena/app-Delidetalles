@@ -371,3 +371,6 @@ python manage.py runserver
 - Reportes PDF
 - App móvil
 - Multi-sucursal
+
+#Enlace git 
+https://github.com/kandylorena/app-Delidetalles.git
